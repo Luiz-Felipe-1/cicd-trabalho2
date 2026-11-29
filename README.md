@@ -11,6 +11,7 @@ Trabalho 2 de **Continuous Integration and Continuous Delivery** (MBA CLC & DevO
 ```
 .
 ├── .github/workflows/ci.yml   # o pipeline (GitHub Actions)
+├── relatorio/                 # o trabalho em PDF
 ├── exemplos/                  # os CI usados (sucesso, falha, restaurado), com explicação
 ├── ansible/create_bucket.yml  # playbook da Aula 4, só para leitura no relatório
 └── README.md
@@ -28,6 +29,10 @@ O arquivo [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda a cada pus
 | `steps` | Passos em ordem. `uses` usa uma peça pronta e `run` executa comandos | checkout, listar arquivos, rodar testes |
 
 Se um passo falha, os seguintes não rodam e o pipeline fica vermelho. É isso que impede código com erro de seguir adiante.
+
+## Relatório
+
+O trabalho completo (conceitos, pipeline, leitura do playbook e estudo de caso da fintech) está em PDF na pasta [`relatorio/`](relatorio/trabalho2-cicd-github-actions-ansible%20-%20Grupo%202.pdf).
 
 ## Exemplos de CI
 
