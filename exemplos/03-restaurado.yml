@@ -1,0 +1,18 @@
+# EXEMPLO 3 - RESTAURADO: o passo volta ao comando original, o pipeline volta a ficar verde.
+# Conteudo igual ao exemplo 1: consertar o passo basta para a esteira voltar ao normal.
+name: CI Pipeline Basico
+on:
+  push:
+    branches: [ "main" ]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+      - name: Verificar estrutura de arquivos
+        run: |
+          echo "Iniciando pipeline..."
+          ls -la
+      - name: Rodar testes
+        run: echo "Testes concluidos com sucesso!"

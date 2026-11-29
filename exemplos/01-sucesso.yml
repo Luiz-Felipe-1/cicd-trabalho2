@@ -1,0 +1,18 @@
+# EXEMPLO 1 - SUCESSO: todos os passos terminam com saida 0, o pipeline fica verde.
+# Este e o arquivo do enunciado, igual ao .github/workflows/ci.yml atual.
+name: CI Pipeline Basico
+on:
+  push:
+    branches: [ "main" ]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+      - name: Verificar estrutura de arquivos
+        run: |
+          echo "Iniciando pipeline..."
+          ls -la
+      - name: Rodar testes
+        run: echo "Testes concluidos com sucesso!"

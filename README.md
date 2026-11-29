@@ -11,7 +11,8 @@ Trabalho 2 de **Continuous Integration and Continuous Delivery** (MBA CLC & DevO
 ```
 .
 ├── .github/workflows/ci.yml   # o pipeline (GitHub Actions)
-├── ansible/create_bucket.yml  # playbook da Aula 4, estudado no relatório (opcional)
+├── exemplos/                  # os CI usados (sucesso, falha, restaurado), com explicação
+├── ansible/create_bucket.yml  # playbook da Aula 4, só para leitura no relatório
 └── README.md
 ```
 
@@ -27,6 +28,10 @@ O arquivo [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda a cada pus
 | `steps` | Passos em ordem. `uses` usa uma peça pronta e `run` executa comandos | checkout, listar arquivos, rodar testes |
 
 Se um passo falha, os seguintes não rodam e o pipeline fica vermelho. É isso que impede código com erro de seguir adiante.
+
+## Exemplos de CI
+
+A pasta [`exemplos/`](exemplos/) reúne os arquivos usados no experimento (sucesso, falha com `exit 1` e restaurado), com a explicação de por que cada um dá verde ou vermelho.
 
 ## O que rodou (histórico)
 
@@ -97,7 +102,7 @@ Para rodar o workflow inteiro localmente existe a ferramenta [act](https://githu
 
 ## Playbook Ansible (opcional)
 
-O arquivo [`ansible/create_bucket.yml`](ansible/create_bucket.yml) é o playbook da Aula 4 estudado no relatório. Ele **não é executado pelo pipeline**. Cria um bucket S3 na AWS com versionamento e acesso público bloqueado, e serve para observar dois conceitos: **estado desejado** (`state: present`) e **idempotência** (rodar de novo não muda nada).
+O arquivo [`ansible/create_bucket.yml`](ansible/create_bucket.yml) é o playbook da Aula 4 usado no relatório **apenas para leitura**: o trabalho pede para entender o que um playbook faz, não para rodá-lo. **Você não precisa de conta AWS nem de credenciais para este trabalho.** Ele também não é executado pelo pipeline. A parte abaixo é só para quem tiver curiosidade. Cria um bucket S3 na AWS com versionamento e acesso público bloqueado, e serve para observar dois conceitos: **estado desejado** (`state: present`) e **idempotência** (rodar de novo não muda nada).
 
 Para rodar você precisa de uma conta AWS e de credenciais próprias. **Nunca coloque chaves no código nem no repositório.** Passe-as por variáveis de ambiente:
 
